@@ -1,16 +1,22 @@
-﻿<ion-header>
+<ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>UBICA</ion-title>
     <ion-buttons slot="end">
+      <button type="button" aria-label="Buscar por Wi-Fi Direct"
+        (click)="buscarWifiDirect()"
+        style="display:grid;place-items:center;width:44px;height:44px;background:transparent;color:inherit;font-size:24px">
+        <ion-icon name="wifi-outline" aria-hidden="true"></ion-icon>
+      </button>
       <ion-icon name="notifications-outline"></ion-icon>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <p *ngIf="mensajeWifiDirect" role="status">{{ mensajeWifiDirect }}</p>
 
   <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
     <ion-refresher-content></ion-refresher-content>
@@ -20,6 +26,89 @@
     <h1>¡Hola!</h1>
     <p>Aquí están tus registros.</p>
   </section>
+
+  <ion-card class="ubicacion-actual">
+    <ion-card-content>
+      <h2><ion-icon name="location-outline" aria-hidden="true"></ion-icon> Ubicación actual</h2>
+
+      <button type="button" [disabled]="buscandoUbicacion()" (click)="obtenerUbicacion()">
+        {{ buscandoUbicacion() ? 'Buscando ubicación…' : 'Obtener mi ubicación' }}
+      </button>
+
+      <p *ngIf="mensajeUbicacion()" role="alert">{{ mensajeUbicacion() }}</p>
+
+      <dl *ngIf="posicionActual() as posicion" aria-live="polite">
+        <div>
+          <dt>Latitud</dt>
+          <dd>{{ posicion.coords.latitude | number:'1.6-6' }}</dd>
+        </div>
+        <div>
+          <dt>Longitud</dt>
+          <dd>{{ posicion.coords.longitude | number:'1.6-6' }}</dd>
+        </div>
+        <div>
+          <dt>Precisión</dt>
+          <dd>{{ posicion.coords.accuracy | number:'1.0-1' }} m</dd>
+        </div>
+      </dl>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card style="margin: 16px 0; border-radius: 16px;">
+    <ion-card-content>
+      <h2 style="margin-bottom: 12px; font-weight: 700;">Mapa de ubicación</h2>
+      <p *ngIf="!posicionActual()">Pulsa Obtener mi ubicación para cargar el mapa.</p>
+      <div *ngIf="distanciaZona() !== null" aria-live="polite"
+        style="margin: 12px 0; padding: 12px; border-radius: 12px; background: #f5f0fb;">
+        <h3 style="margin: 0 0 6px; font-weight: 700;">Zona de prueba</h3>
+        <p style="margin: 0 0 4px;"
+          [style.color]="distanciaZona()! <= radioZona ? '#137557' : '#ad3c27'">
+          <strong>{{ distanciaZona()! <= radioZona ? 'Dentro de la zona' : 'Fuera de la zona' }}</strong>
+        </p>
+        <p style="margin: 0;">Distancia al centro: {{ distanciaZona() | number:'1.0-0' }} m · Radio: {{ radioZona }} m</p>
+      </div>
+      <div id="ubica-mapa" role="region" aria-label="Mapa interactivo de ubicación"
+        style="height: 300px; border-radius: 12px; background: #f0e8fa;"></div>
+      <button type="button"
+        (click)="alternarRastreo()"
+        [disabled]="cambiandoRastreo() || buscandoUbicacion()"
+        [attr.aria-pressed]="rastreoActivo()"
+        style="width: 100%; min-height: 44px; margin: 12px 0; border-radius: 12px; background: #6236b4; color: white; font-weight: 600;">
+        {{ rastreoActivo() ? 'Detener rastreo' : 'Iniciar rastreo' }}
+      </button>
+      <p *ngIf="rastreoActivo()" style="margin-bottom: 12px;">
+        <strong>Rastreo activo</strong> · Lecturas recibidas: {{ lecturasRastreo() }}
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card style="margin: 16px 0; border-radius: 16px;">
+    <ion-card-content>
+      <h2 style="margin: 0 0 12px; font-weight: 700;">Acelerómetro</h2>
+
+      <div *ngIf="lecturaAcelerometro() as lectura"
+        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;">
+        <div><strong>X</strong><br>{{ lectura.x | number:'1.2-2' }} m/s²</div>
+        <div><strong>Y</strong><br>{{ lectura.y | number:'1.2-2' }} m/s²</div>
+        <div><strong>Z</strong><br>{{ lectura.z | number:'1.2-2' }} m/s²</div>
+      </div>
+
+      <p *ngIf="acelerometroActivo()" role="status" style="margin-bottom: 12px;">
+        {{ lecturaAcelerometro() ? 'Medición activa' : 'Esperando lecturas del acelerómetro…' }}
+      </p>
+
+      <p *ngIf="mensajeAcelerometro()" role="alert" style="margin-bottom: 12px;">
+        {{ mensajeAcelerometro() }}
+      </p>
+
+      <button type="button" (click)="alternarAcelerometro()"
+        [disabled]="cambiandoAcelerometro()"
+        [attr.aria-pressed]="acelerometroActivo()"
+        style="width: 100%; min-height: 44px; border-radius: 12px; background: #6236b4; color: white; font-weight: 600;">
+        {{ acelerometroActivo() ? 'Detener medición' : 'Iniciar medición' }}
+      </button>
+    </ion-card-content>
+  </ion-card>
 
   <div class="categorias">
 

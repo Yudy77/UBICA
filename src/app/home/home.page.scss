@@ -1,4 +1,4 @@
-﻿ion-toolbar {
+ion-toolbar {
   --background: #673ab7;
   --color: #ffffff;
 }
@@ -155,3 +155,110 @@ ion-menu-button {
   color: #c62828;
 }
 
+
+.boton-wifi-direct {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #6236b4;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.conexion-cercana {
+  margin: 16px 0 24px;
+  padding: 18px;
+  border: 1px solid #e7dff4;
+  border-radius: 16px;
+  background: #fff;
+  color: #30283c;
+
+  h2 {
+    margin: 4px 0 14px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  button {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #6236b4;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.conexion-cercana__tipo {
+  margin: 0;
+  color: #6236b4;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.conexion-cercana__estado {
+  margin: 12px 0 0;
+  font-size: 14px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ubicacion-actual {
+  margin: 16px 0;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.2);
+  border-radius: 16px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  ion-icon {
+    color: var(--ion-color-primary);
+    font-size: 22px;
+  }
+
+  button {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+    font: inherit;
+    font-weight: 600;
+  }
+
+  button:disabled {
+    opacity: 0.7;
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 16px 0 0;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  p[role="alert"] {
+    margin-top: 12px;
+    color: var(--ion-color-danger);
+  }
+}
